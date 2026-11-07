@@ -49,6 +49,7 @@ export function CheckoutForm({ envio, gratisDesde }: { envio: number; gratisDesd
       return;
     }
     vaciar();
+    setEnviando(false); // Next conserva esta página al volver: que el botón no quede bloqueado
     router.replace(`/pedido/${r.id}?nuevo=1`);
   }
 

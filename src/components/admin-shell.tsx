@@ -4,8 +4,8 @@ import { cerrarSesion } from "@/app/admin/actions";
 // listo=false: la sección se construye en una fase posterior (4 = catálogo, 5 = pedidos y configuración)
 const NAV = [
   { href: "/admin", texto: "Resumen", listo: true },
-  { href: "/admin/productos", texto: "Productos", listo: false },
-  { href: "/admin/categorias", texto: "Categorías", listo: false },
+  { href: "/admin/productos", texto: "Productos", listo: true },
+  { href: "/admin/categorias", texto: "Categorías", listo: true },
   { href: "/admin/pedidos", texto: "Pedidos", listo: false },
   { href: "/admin/configuracion", texto: "Configuración", listo: false },
 ];

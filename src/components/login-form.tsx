@@ -1,11 +1,13 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { iniciarSesion } from "@/app/admin/actions";
 
 const campo = "mt-1 block w-full border-2 border-ink bg-white px-3 py-3 text-base outline-none focus:border-blue";
 
 export function LoginForm({ demo }: { demo: { email: string; password: string } | null }) {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -15,12 +17,17 @@ export function LoginForm({ demo }: { demo: { email: string; password: string } 
     e.preventDefault();
     setCargando(true);
     setError("");
-    // si sale bien, la acción redirige a /admin; solo vuelve aquí cuando hay error
     const r = await iniciarSesion(email, password).catch(() => ({ error: "No pudimos conectar. Intenta de nuevo." }));
-    if (r?.error) {
+    if ("error" in r) {
       setError(r.error);
       setCargando(false);
+      return;
     }
+    // Next conserva el estado de las páginas visitadas: se limpia antes de salir del login
+    setPassword("");
+    setCargando(false);
+    router.replace("/admin");
+    router.refresh();
   }
 
   return (

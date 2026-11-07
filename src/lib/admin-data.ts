@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { getDb } from "./firebase-admin";
 import { inicioDelMes, resumir } from "./resumen";
-import type { Estado, Producto } from "./types";
+import type { Categoria, Estado, Producto } from "./types";
 
 // Lecturas del admin: directas a Firestore, sin caché, para ver siempre el dato real.
 export async function getResumen() {
@@ -17,4 +17,22 @@ export async function getResumen() {
     productos.docs.map((d) => d.data() as Producto),
     ahora,
   );
+}
+
+export async function getProductosAdmin(): Promise<Producto[]> {
+  await connection();
+  const snap = await getDb().collection("products").get();
+  return snap.docs.map((d) => d.data() as Producto).sort((a, b) => b.creado - a.creado);
+}
+
+export async function getProductoAdmin(id: string): Promise<Producto | null> {
+  await connection();
+  const d = await getDb().doc(`products/${id}`).get();
+  return d.exists ? (d.data() as Producto) : null;
+}
+
+export async function getCategoriasAdmin(): Promise<Categoria[]> {
+  await connection();
+  const snap = await getDb().collection("categories").orderBy("orden").get();
+  return snap.docs.map((d) => d.data() as Categoria);
 }

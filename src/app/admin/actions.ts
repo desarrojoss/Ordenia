@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { COOKIE, DURACION_MS, correosPermitidos } from "@/lib/auth-server";
 import { getAuthAdmin } from "@/lib/firebase-admin";
 
-export async function iniciarSesion(email: string, password: string): Promise<{ error: string }> {
+export async function iniciarSesion(email: string, password: string): Promise<{ error: string } | { ok: true }> {
   const correo = String(email ?? "").trim().toLowerCase();
   if (!correo || !password) return { error: "Escribe tu correo y contraseña." };
   // mismo mensaje para "no permitido" y "contraseña mala": no revela quién existe
@@ -33,7 +33,7 @@ export async function iniciarSesion(email: string, password: string): Promise<{ 
     console.error("createSessionCookie", e);
     return { error: "No pudimos iniciar la sesión." };
   }
-  redirect("/admin");
+  return { ok: true };
 }
 
 export async function cerrarSesion() {
