@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CarritoLink } from "@/components/carrito-link";
 import { getAjustes } from "@/lib/catalog";
 import { precio } from "@/lib/format";
 
@@ -19,7 +20,7 @@ export async function Header() {
             {a.nombre.toUpperCase()}
             <span className="text-pink">.</span>
           </Link>
-          <span className="hidden text-sm font-bold uppercase sm:block">Pedidos por WhatsApp</span>
+          <CarritoLink />
         </div>
       </div>
     </header>

@@ -63,7 +63,7 @@ async function Ficha({ params }: { params: PageProps<"/producto/[slug]">["params
         <h1 className="font-display text-3xl uppercase leading-none sm:text-5xl">{p.nombre}</h1>
         <p className="font-display text-3xl">{precio(p.precio)}</p>
         <p className="max-w-prose text-lg">{p.descripcion}</p>
-        <SelectorVariante variantes={p.variantes} />
+        <SelectorVariante producto={{ slug: p.slug, nombre: p.nombre, foto: p.fotos[0], precio: p.precio }} variantes={p.variantes} />
       </div>
     </article>
   );

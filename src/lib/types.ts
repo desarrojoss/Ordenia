@@ -23,3 +23,29 @@ export type Ajustes = {
   envioGratisDesde: number;
   bienvenida: string;
 };
+
+export type Pago = "transferencia" | "contraentrega";
+export type Estado = "nuevo" | "confirmado" | "enviado" | "entregado" | "cancelado";
+
+export type ItemPedido = {
+  productoId: string;
+  nombre: string;
+  talla: string;
+  color: string;
+  cantidad: number;
+  precio: number; // unitario, COP, el del servidor al crear el pedido
+  foto: string;
+};
+
+export type Pedido = {
+  id: string;
+  numero: number;
+  cliente: { nombre: string; telefono: string; ciudad: string; direccion: string; nota: string };
+  items: ItemPedido[];
+  subtotal: number;
+  envio: number;
+  total: number;
+  pago: Pago;
+  estado: Estado;
+  creado: number;
+};
