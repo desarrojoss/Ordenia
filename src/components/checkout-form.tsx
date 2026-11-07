@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { crearPedido } from "@/app/checkout/actions";
+import { crearPedido } from "@/app/(tienda)/checkout/actions";
 import { useCarrito, vaciar } from "@/lib/carrito-store";
 import { precio } from "@/lib/format";
 import { calcularTotales } from "@/lib/totales";

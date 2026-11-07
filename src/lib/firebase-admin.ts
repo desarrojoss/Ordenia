@@ -1,4 +1,5 @@
 import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
 // El service account va completo en una variable base64 para que pegarla en Vercel no rompa la clave privada.
@@ -15,4 +16,8 @@ function getApp() {
 
 export function getDb() {
   return getFirestore(getApp());
+}
+
+export function getAuthAdmin() {
+  return getAuth(getApp());
 }
