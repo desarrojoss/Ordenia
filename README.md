@@ -87,7 +87,7 @@ src/components/     componentes de la tienda y del panel
 scripts/            semilla de la tienda demo
 ```
 
-El alcance, las decisiones y las fases de construcción están en [SPEC.md](SPEC.md).
+**Documentación completa** (arquitectura, datos, reglas de negocio, seguridad, operación, trampas e historial): [DOCUMENTACION.md](DOCUMENTACION.md). El alcance original está en [SPEC.md](SPEC.md).
 
 ## Después (fuera de esta versión)
 

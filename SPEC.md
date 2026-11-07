@@ -1,5 +1,7 @@
 # Ordenia — especificación
 
+> Resumen del alcance y las fases originales. **La referencia completa y vigente es [DOCUMENTACION.md](DOCUMENTACION.md)**.
+
 Fuente de verdad del alcance. Lo que no está en v1 va a la sección "Después". Decidido con Joss el 2026-11-07.
 
 ## Qué es
