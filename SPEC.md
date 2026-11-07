@@ -47,12 +47,27 @@ Negocios pequeños (empezando por ropa) que hoy reciben pedidos a mano por Whats
 - Público: `/` (catálogo), `/producto/[slug]`, `/carrito`, `/checkout`, `/pedido/[id]`.
 - Admin (protegido): `/admin` (resumen), `/admin/productos`, `/admin/categorias`, `/admin/pedidos`, `/admin/configuracion`; `/admin/login` público.
 
-## Ejecuciones (cada una verificada de punta a punta antes de pasar a la siguiente)
-1. **Base y catálogo:** tipos, Firebase Admin, datos semilla de la tienda demo, catálogo (categorías, búsqueda, filtros) y ficha con variantes.
-2. **Carrito y pedido:** carrito, checkout, pedido guardado con número consecutivo, mensaje de WhatsApp, confirmación.
-3. **Acceso admin:** Firebase Auth, cookie de sesión, protección de rutas, layout admin y resumen.
-4. **Admin de catálogo:** CRUD de productos, variantes y stock, categorías, subida de imágenes a Cloudinary.
-5. **Admin de pedidos y cierre:** pedidos con estados y stock, configuración de la tienda, pulido responsive, README, capturas, card en el Portafolio.
+## Decisiones (alineadas con Joss el 2026-11-07)
+- Tienda demo **"Barrio"**: streetwear urbano, colores fuertes, tipografía gruesa.
+- Precios en **COP** ($89.900). **Envío fijo** configurable, con envío gratis desde un monto.
+- El stock se descuenta **al confirmar** el pedido y vuelve al cancelarlo. Precios y stock siempre se recalculan en el servidor: no se confía en el cliente.
+- **Admin demo público**: credenciales demo visibles en `/admin/login`. Un cron diario de Vercel restablece los datos desde la semilla. La cuenta real de Joss es un usuario aparte.
+- Los pedidos de la demo llegan al **WhatsApp real de Joss** (se guarda en `settings/store`, no en el código).
+- **Fotos**: ~12 prendas de Unsplash (licencia libre) que un script semilla sube a Cloudinary.
+- **Despliegue**: lo hago yo con Vercel CLI (Joss inicia sesión en el navegador). Después, cada push a `main` despliega solo.
+- **Git**: commits pequeños en español directo a `main`; push al cerrar cada fase verificada.
+- **Verificación**: al cerrar cada fase, flujo real con Playwright (móvil 390x844 y escritorio) + `build` + `lint`. Tests unitarios solo para la lógica delicada (totales, stock, consecutivo).
+- **Bitácora**: capturas al cerrar cada fase; una sola pieza de TikTok al terminar la v1.
+
+## Fases (Joss da la orden de cada una; cada fase cierra verificada, con commit y push)
+0. **Cuentas y servicios:** Firebase (CLI, login en el navegador): proyecto, Firestore, Auth email/password, service account en `.env.local`, usuario admin real y usuario demo. Cloudinary (login en el navegador): claves en `.env.local`. Vercel CLI (login en el navegador). Verificación: un script lee y escribe en Firestore y sube una imagen de prueba a Cloudinary.
+1. **Base y catálogo:** identidad visual de Barrio, tipos, `firebase-admin`, Cloudinary, script semilla (categorías, 12 productos con variantes y fotos, settings), catálogo (categorías, búsqueda, filtros por talla, color y precio) y ficha con variantes y stock.
+2. **Carrito y pedido:** carrito en localStorage, checkout, Server Action que valida, recalcula y guarda el pedido con consecutivo (transacción), `wa.me` con el mensaje armado, página de confirmación.
+3. **Acceso admin:** login con Firebase Auth, cookie de sesión, `proxy.ts`, layout del admin, resumen (pedidos de hoy, ventas del día y del mes, poco stock), credenciales demo visibles.
+4. **Admin de catálogo:** CRUD de productos, variantes y stock, ocultar productos, categorías, subida firmada a Cloudinary.
+5. **Admin de pedidos y configuración:** lista con filtros, detalle, estados con stock transaccional, configuración de la tienda y ruta de reinicio de la demo (protegida con `CRON_SECRET`).
+6. **Despliegue:** Vercel (link, variables de entorno, cron diario, deploy), dominio autorizado en Firebase y prueba del flujo completo en producción con Playwright.
+7. **Cierre:** pulido responsive, README, capturas finales, card en `../Portafolio` (con su commit y push) y pieza de bitácora preparada (se publica cuando Joss diga "sube").
 
 ## Después (v2+, fuera de v1)
 Varias tiendas en la misma app (multi-tenant), pagos en línea, cupones, domicilios con zonas, notificaciones, estadísticas, otros tipos de negocio, dominio propio por tienda.

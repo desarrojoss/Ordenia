@@ -8,7 +8,9 @@ Catálogo en línea que arma el pedido por WhatsApp, con panel de administració
 
 ## Estado (actualizar al cerrar cada ejecución)
 - 2026-11-07: proyecto creado (Next.js 16 + TS + Tailwind v4 + ESLint, sin código de producto). SPEC.md escrito. **Siguiente: configurar Firebase y Cloudinary (login de Joss) y arrancar la Ejecución 1.**
-- Ejecuciones: 1 ☐ · 2 ☐ · 3 ☐ · 4 ☐ · 5 ☐
+- 2026-11-07: decisiones y 8 fases (0–7) alineadas con Joss en SPEC.md. Plan **aprobado**; él da la orden de cada fase. El despliegue ahora lo hago yo con Vercel CLI (fase 6).
+- 2026-11-07: **Fase 0 cerrada.** Firebase `ordenia-joss` (app web, Firestore nam5, Auth email/password), usuarios admin (desarrojoss@gmail.com) y demo (demo@ordenia.app), Cloudinary (cloud g0eekwnl), Vercel CLI logueado (desarrojoss-3572). Todo en `.env.local` (gitignored). Verificado: lectura/escritura en Firestore y subida a Cloudinary. **Pendiente: número real de WhatsApp de Joss (NEXT_PUBLIC_WHATSAPP_DEMO). Siguiente: Fase 1.**
+- Fases: 0 ✅ · 1 ☐ · 2 ☐ · 3 ☐ · 4 ☐ · 5 ☐ · 6 ☐ · 7 ☐
 
 ## Cómo trabajar
 - Una ejecución a la vez, verificada de punta a punta (probar el flujo real, no solo compilar) antes de pasar a la siguiente. Cada versión del proyecto se hace completa, de inicio a fin; las versiones evolucionan, no se dejan a medias.
@@ -16,7 +18,7 @@ Catálogo en línea que arma el pedido por WhatsApp, con panel de administració
 - Mismo patrón que Quotia para Firebase Admin, auth con cookie de sesión y `proxy.ts`: copia el enfoque leyendo `../Quotia/src/lib/firebase-admin.ts`, `../Quotia/src/lib/auth-server.ts` y `../Quotia/src/proxy.ts` (no importes desde Quotia, son proyectos independientes).
 - Acceso a Firestore solo por Admin SDK en el servidor. Cloudinary con subida firmada desde el servidor.
 - Mobile-first: la mayoría de clientes llega desde WhatsApp en el celular.
-- Commits pequeños en español, push a `origin main`. No desplegar: Joss despliega en Vercel.
+- Commits pequeños en español, push a `origin main` al cerrar cada fase. El despliegue (fase 6) lo hago yo con Vercel CLI; Joss solo inicia sesión.
 - Nunca commitear `.env.local`, service accounts ni claves. Variables documentadas en `.env.local.example`.
 
 ## Configuración pendiente (necesita el login de Joss)
