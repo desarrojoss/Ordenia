@@ -1,0 +1,25 @@
+export type Variante = { talla: string; color: string; stock: number; sku: string };
+
+export type Producto = {
+  id: string;
+  slug: string;
+  nombre: string;
+  descripcion: string;
+  categoriaId: string;
+  precio: number; // COP
+  fotos: string[];
+  activo: boolean;
+  variantes: Variante[];
+  creado: number; // ms epoch
+};
+
+export type Categoria = { id: string; nombre: string; slug: string; orden: number };
+
+export type Ajustes = {
+  nombre: string;
+  logoUrl: string;
+  whatsapp: string;
+  envio: number;
+  envioGratisDesde: number;
+  bienvenida: string;
+};

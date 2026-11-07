@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Barrio: ropa urbana, colores fuertes, bordes gruesos y sombras duras. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #111111;
+  --color-paper: #f5f0e6;
+  --color-yellow: #ffe600;
+  --color-pink: #ff3ea5;
+  --color-blue: #2b4eff;
+  --color-mint: #19e68c;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .caja {
+    @apply border-2 border-ink bg-white shadow-[4px_4px_0_0_var(--color-ink)];
+  }
+  .boton {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-yellow px-5 py-3 font-display text-sm uppercase tracking-wide shadow-[3px_3px_0_0_var(--color-ink)] transition-transform active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .chip {
+    @apply inline-flex min-w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white px-3 py-2 text-sm font-bold uppercase transition-colors;
+  }
+}
+
+@keyframes marquesina {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquesina {
+  animation: marquesina 28s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquesina {
+    animation: none;
+  }
 }

@@ -1,19 +1,20 @@
 # Ordenia
 
 Responde siempre en español. Proyecto de la marca DesarroJoss (carpeta `DesarroJoss/proyectos/Ordenia`, pero es un repo totalmente independiente).
-Repo: https://github.com/desarrojoss/Ordenia (privado, rama `main`; Joss puede hacerlo público cuando quiera) · Producción: aún no (Joss despliega en Vercel).
+Repo: https://github.com/desarrojoss/Ordenia (privado, rama `main`; Joss puede hacerlo público cuando quiera) · Producción: aún no (lo despliego yo con Vercel CLI en la fase 6).
 
 ## Qué es
-Catálogo en línea que arma el pedido por WhatsApp, con panel de administración. Demo: tienda de ropa ficticia. El alcance completo y las 5 ejecuciones están en [SPEC.md](SPEC.md): es la fuente de verdad. Lo que no esté en v1 va a "Después".
+Catálogo en línea que arma el pedido por WhatsApp, con panel de administración. Demo: tienda de ropa ficticia. El alcance, las decisiones y las 8 fases (0–7) están en [SPEC.md](SPEC.md): es la fuente de verdad. Lo que no esté en v1 va a "Después".
 
-## Estado (actualizar al cerrar cada ejecución)
-- 2026-11-07: proyecto creado (Next.js 16 + TS + Tailwind v4 + ESLint, sin código de producto). SPEC.md escrito. **Siguiente: configurar Firebase y Cloudinary (login de Joss) y arrancar la Ejecución 1.**
+## Estado (actualizar al cerrar cada fase)
+- 2026-11-07: proyecto creado (Next.js 16 + TS + Tailwind v4 + ESLint). SPEC.md escrito.
 - 2026-11-07: decisiones y 8 fases (0–7) alineadas con Joss en SPEC.md. Plan **aprobado**; él da la orden de cada fase. El despliegue ahora lo hago yo con Vercel CLI (fase 6).
-- 2026-11-07: **Fase 0 cerrada.** Firebase `ordenia-joss` (app web, Firestore nam5, Auth email/password), usuarios admin (desarrojoss@gmail.com) y demo (demo@ordenia.app), Cloudinary (cloud g0eekwnl), Vercel CLI logueado (desarrojoss-3572). Todo en `.env.local` (gitignored). Verificado: lectura/escritura en Firestore y subida a Cloudinary. **Pendiente: número real de WhatsApp de Joss (NEXT_PUBLIC_WHATSAPP_DEMO). Siguiente: Fase 1.**
-- Fases: 0 ✅ · 1 ☐ · 2 ☐ · 3 ☐ · 4 ☐ · 5 ☐ · 6 ☐ · 7 ☐
+- 2026-11-07: **Fase 0 cerrada.** Firebase `ordenia-joss` (app web, Firestore nam5, Auth email/password), usuarios admin (desarrojoss@gmail.com) y demo (demo@ordenia.app), Cloudinary (cloud g0eekwnl), Vercel CLI logueado (desarrojoss-3572). Todo en `.env.local` (gitignored). Verificado: lectura/escritura en Firestore y subida a Cloudinary. WhatsApp demo ya en `.env.local`.
+- 2026-11-07: **Fase 1 cerrada.** Tienda Barrio (estilo urbano: Archivo Black + Space Grotesk, bordes gruesos). Semilla: `npm run seed` (6 categorías, 14 productos, fotos StockSnap CC0 en Cloudinary). Catálogo con búsqueda, categorías y filtros (talla, color, precio, orden) por URL con formulario GET sin JS; ficha con carrusel y selector de variante con stock. Lecturas con `use cache` + tag `catalog`/`settings`. Verificado con Playwright (móvil 390 y escritorio 1280: 20 comprobaciones), build, lint y `npm test`. Capturas en `capturas/`. La ficha aún no tiene botón de carrito (fase 2).
+- Fases: 0 ✅ · 1 ✅ · 2 ☐ · 3 ☐ · 4 ☐ · 5 ☐ · 6 ☐ · 7 ☐
 
 ## Cómo trabajar
-- Una ejecución a la vez, verificada de punta a punta (probar el flujo real, no solo compilar) antes de pasar a la siguiente. Cada versión del proyecto se hace completa, de inicio a fin; las versiones evolucionan, no se dejan a medias.
+- Una fase a la vez, verificada de punta a punta (probar el flujo real, no solo compilar) antes de pasar a la siguiente. Cada versión del proyecto se hace completa, de inicio a fin; las versiones evolucionan, no se dejan a medias.
 - Antes de escribir código lee `AGENTS.md` y la guía correspondiente en `node_modules/next/dist/docs/`: esta versión de Next (16.4) tiene cambios (ej. el "middleware" se llama `proxy.ts`).
 - Mismo patrón que Quotia para Firebase Admin, auth con cookie de sesión y `proxy.ts`: copia el enfoque leyendo `../Quotia/src/lib/firebase-admin.ts`, `../Quotia/src/lib/auth-server.ts` y `../Quotia/src/proxy.ts` (no importes desde Quotia, son proyectos independientes).
 - Acceso a Firestore solo por Admin SDK en el servidor. Cloudinary con subida firmada desde el servidor.

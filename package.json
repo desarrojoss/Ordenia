@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test src/lib/*.test.ts",
+    "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",
