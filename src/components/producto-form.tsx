@@ -191,7 +191,7 @@ export function ProductoForm({ categorias, inicial }: { categorias: Categoria[];
         </datalist>
 
         {filas.length > 0 && (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-96 text-left">
               <thead>
                 <tr className="text-xs uppercase">
