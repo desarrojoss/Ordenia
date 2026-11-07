@@ -7,7 +7,7 @@ Repo: https://github.com/desarrojoss/Ordenia (privado, rama `main`) · Producci�
 **[DOCUMENTACION.md](DOCUMENTACION.md)** es la referencia completa y vigente (qué es, arquitectura, datos, rutas, reglas de negocio, seguridad, servicios, operación, trampas e historial). Este archivo solo trae lo que un agente necesita recordar al trabajar. Si algo se contradice, manda DOCUMENTACION.md.
 
 ## Estado
-- **v1 completa (fases 0–7) y en producción** desde 2026-11-07. Card ya en el Portafolio. Sin pieza de bitácora: la pide Joss y la sube un fin de semana (lunes a viernes manda su contenido).
+- **v1 completa (fases 0–7) y en producción** desde 2026-11-07. Card ya en el Portafolio. Su pieza de bitácora (Fin de semana 1) se publicó en TikTok el 2026-11-07 (registro y lista de lo ya cubierto en `../../contenido/historial.md`).
 - Una v2 solo si Joss la pide. Pendientes y trampas: DOCUMENTACION.md §15 y §18.
 
 ## Cómo trabajar
