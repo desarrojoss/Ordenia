@@ -17,7 +17,7 @@ export async function Header() {
       </div>
       <div className="border-b-2 border-ink bg-paper">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link href="/" className="font-display text-3xl leading-none tracking-tight">
+          <Link href="/" className="toque font-display text-3xl leading-none tracking-tight">
             {a.logoUrl ? (
               <Image src={a.logoUrl} alt={a.nombre} width={160} height={40} className="h-9 w-auto" />
             ) : (

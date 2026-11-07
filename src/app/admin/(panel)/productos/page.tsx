@@ -15,7 +15,7 @@ export default async function Productos() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl uppercase">Productos</h1>
+          <h1 className="font-display text-3xl uppercase sm:text-4xl">Productos</h1>
           <p className="mt-1 text-sm">{productos.length} en total · los ocultos no aparecen en la tienda.</p>
         </div>
         <Link href="/admin/productos/nuevo" className="boton">+ Nuevo producto</Link>

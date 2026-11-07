@@ -15,7 +15,7 @@ export default function Login() {
         <h1 className="mt-1 text-lg font-bold uppercase">Panel de administración</h1>
       </div>
       <LoginForm demo={demo} />
-      <Link href="/" className="text-sm font-bold uppercase underline underline-offset-4">← Volver a la tienda</Link>
+      <Link href="/" className="toque text-sm font-bold uppercase underline underline-offset-4">← Volver a la tienda</Link>
     </main>
   );
 }

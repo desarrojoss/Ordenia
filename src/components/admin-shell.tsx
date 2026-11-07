@@ -15,25 +15,25 @@ export function AdminShell({ email, demo, children }: { email: string; demo: boo
     <>
       <header className="border-b-2 border-ink bg-ink text-paper">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/admin" className="font-display text-2xl">
+          <Link href="/admin" className="toque font-display text-2xl">
             BARRIO<span className="text-pink">.</span> <span className="text-sm text-yellow">admin</span>
           </Link>
           <div className="flex items-center gap-3 text-sm">
-            <Link href="/" className="font-bold uppercase underline underline-offset-4">Ver tienda</Link>
+            <Link href="/" className="toque font-bold uppercase underline underline-offset-4">Ver tienda</Link>
             <span className="hidden opacity-70 sm:inline">{email}</span>
             <form action={cerrarSesion}>
-              <button className="border-2 border-paper px-3 py-1 font-bold uppercase hover:bg-paper hover:text-ink">Salir</button>
+              <button className="min-h-11 border-2 border-paper px-3 font-bold uppercase hover:bg-paper hover:text-ink">Salir</button>
             </form>
           </div>
         </div>
         <nav aria-label="Secciones del admin" className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
           {NAV.map((n) =>
             n.listo ? (
-              <Link key={n.href} href={n.href} className="whitespace-nowrap border-2 border-paper px-3 py-1.5 text-sm font-bold uppercase hover:bg-yellow hover:text-ink">
+              <Link key={n.href} href={n.href} className="toque whitespace-nowrap border-2 border-paper px-3 text-sm font-bold uppercase hover:bg-yellow hover:text-ink">
                 {n.texto}
               </Link>
             ) : (
-              <span key={n.href} aria-disabled className="whitespace-nowrap border-2 border-paper/30 px-3 py-1.5 text-sm font-bold uppercase text-paper/40" title="Próximamente">
+              <span key={n.href} aria-disabled className="toque whitespace-nowrap border-2 border-paper/30 px-3 text-sm font-bold uppercase text-paper/40" title="Próximamente">
                 {n.texto}
               </span>
             ),

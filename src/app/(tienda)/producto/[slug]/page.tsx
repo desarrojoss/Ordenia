@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/producto/[slug]">
 export default function PaginaProducto({ params }: PageProps<"/producto/[slug]">) {
   return (
     <main className="mx-auto max-w-6xl px-4 pt-6">
-      <Link href="/" className="text-sm font-bold uppercase underline underline-offset-4">← Volver al catálogo</Link>
+      <Link href="/" className="toque text-sm font-bold uppercase underline underline-offset-4">← Volver al catálogo</Link>
       <Suspense fallback={<div className="caja mt-6 aspect-[4/5] max-w-md animate-pulse bg-white/60" aria-hidden />}>
         <Ficha params={params} />
       </Suspense>
@@ -56,7 +56,7 @@ async function Ficha({ params }: { params: PageProps<"/producto/[slug]">["params
 
       <div className="space-y-5 md:sticky md:top-28 md:self-start">
         {categoria && (
-          <Link href={`/?cat=${categoria.id}`} className="inline-block border-2 border-ink bg-white px-2 py-0.5 text-xs font-bold uppercase">
+          <Link href={`/?cat=${categoria.id}`} className="toque border-2 border-ink bg-white px-3 text-xs font-bold uppercase">
             {categoria.nombre}
           </Link>
         )}

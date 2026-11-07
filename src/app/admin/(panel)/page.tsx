@@ -17,7 +17,7 @@ export default async function Resumen() {
 
   return (
     <>
-      <h1 className="font-display text-4xl uppercase">Resumen</h1>
+      <h1 className="font-display text-3xl uppercase sm:text-4xl">Resumen</h1>
       <p className="mt-1 text-sm">Las ventas cuentan los pedidos confirmados, enviados y entregados.</p>
 
       <dl className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">

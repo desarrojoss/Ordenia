@@ -158,10 +158,10 @@ export function ProductoForm({ categorias, inicial }: { categorias: Categoria[];
                   <Image src={src} alt={`Foto ${i + 1}`} fill sizes="200px" className="object-cover" />
                   {i === 0 && <span className="absolute left-1 top-1 border-2 border-ink bg-yellow px-1.5 text-xs font-bold uppercase">Portada</span>}
                 </span>
-                <span className="flex gap-1">
-                  <button type="button" aria-label="Mover a la izquierda" disabled={i === 0} onClick={() => mover(i, -1)} className="size-10 border-2 border-ink font-bold disabled:opacity-30">←</button>
-                  <button type="button" aria-label="Mover a la derecha" disabled={i === fotos.length - 1} onClick={() => mover(i, 1)} className="size-10 border-2 border-ink font-bold disabled:opacity-30">→</button>
-                  <button type="button" onClick={() => setFotos((f) => f.filter((_, j) => j !== i))} className="min-h-10 flex-1 border-2 border-ink bg-white text-sm font-bold uppercase hover:bg-pink">Quitar</button>
+                <span className="flex flex-wrap gap-1">
+                  <button type="button" aria-label="Mover a la izquierda" disabled={i === 0} onClick={() => mover(i, -1)} className="size-11 shrink-0 border-2 border-ink font-bold disabled:opacity-30">←</button>
+                  <button type="button" aria-label="Mover a la derecha" disabled={i === fotos.length - 1} onClick={() => mover(i, 1)} className="size-11 shrink-0 border-2 border-ink font-bold disabled:opacity-30">→</button>
+                  <button type="button" onClick={() => setFotos((f) => f.filter((_, j) => j !== i))} className="min-h-11 flex-1 border-2 border-ink bg-white px-2 text-sm font-bold uppercase hover:bg-pink">Quitar</button>
                 </span>
               </li>
             ))}
@@ -214,7 +214,7 @@ export function ProductoForm({ categorias, inicial }: { categorias: Categoria[];
             </table>
           </div>
         )}
-        <button type="button" onClick={() => setFilas((f) => [...f, { talla: "", color: "", stock: "0" }])} className="text-sm font-bold uppercase underline underline-offset-4">+ Agregar una variante</button>
+        <button type="button" onClick={() => setFilas((f) => [...f, { talla: "", color: "", stock: "0" }])} className="toque text-sm font-bold uppercase underline underline-offset-4">+ Agregar una variante</button>
       </section>
 
       {error && (

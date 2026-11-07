@@ -25,6 +25,9 @@ body {
   .boton {
     @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-yellow px-5 py-3 font-display text-sm uppercase tracking-wide shadow-[3px_3px_0_0_var(--color-ink)] transition-transform active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50;
   }
+  .toque {
+    @apply inline-flex min-h-11 items-center;
+  }
   .chip {
     @apply inline-flex min-w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white px-3 py-2 text-sm font-bold uppercase transition-colors;
   }

@@ -70,7 +70,7 @@ export function FiltrosForm({
           <div className="flex flex-wrap items-center gap-4">
             <button className="boton" type="submit">Aplicar</button>
             {conFiltros && (
-              <Link href="/" className="text-sm font-bold underline underline-offset-4">
+              <Link href="/" className="toque text-sm font-bold underline underline-offset-4">
                 Limpiar todo
               </Link>
             )}

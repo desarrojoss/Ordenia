@@ -9,7 +9,7 @@ export default async function Configuracion() {
   const [ajustes, admin] = await Promise.all([getAjustesAdmin(), requireAdmin()]);
   return (
     <>
-      <h1 className="font-display text-4xl uppercase">Configuración</h1>
+      <h1 className="font-display text-3xl uppercase sm:text-4xl">Configuración</h1>
       <p className="mt-1 text-sm">Datos de la tienda que ven tus clientes.</p>
       <AjustesForm inicial={ajustes} demo={esDemo(admin.email)} />
     </>

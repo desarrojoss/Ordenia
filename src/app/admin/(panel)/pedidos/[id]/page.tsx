@@ -19,9 +19,9 @@ export default async function DetallePedido({ params }: PageProps<"/admin/pedido
 
   return (
     <>
-      <Link href="/admin/pedidos" className="text-sm font-bold uppercase underline underline-offset-4">← Pedidos</Link>
+      <Link href="/admin/pedidos" className="toque text-sm font-bold uppercase underline underline-offset-4">← Pedidos</Link>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-4xl uppercase">Pedido {numeroPedido(p.numero)}</h1>
+        <h1 className="font-display text-3xl uppercase sm:text-4xl">Pedido {numeroPedido(p.numero)}</h1>
         <EstadoBadge estado={p.estado} />
       </div>
       <p className="mt-1 text-sm">{fecha(p.creado)} · {p.pago === "transferencia" ? "Transferencia" : "Contra entrega"}</p>

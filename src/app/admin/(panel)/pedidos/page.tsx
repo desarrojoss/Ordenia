@@ -14,11 +14,11 @@ export default async function Pedidos({ searchParams }: PageProps<"/admin/pedido
   const todos = await getPedidosAdmin();
   const pedidos = filtro ? todos.filter((p) => p.estado === filtro) : todos;
   const cuenta = (e: string) => todos.filter((p) => p.estado === e).length;
-  const pill = (activa: boolean) => `whitespace-nowrap border-2 border-ink px-3 py-1.5 text-sm font-bold uppercase ${activa ? "bg-ink text-white" : "bg-white"}`;
+  const pill = (activa: boolean) => `toque whitespace-nowrap border-2 border-ink px-3 text-sm font-bold uppercase ${activa ? "bg-ink text-white" : "bg-white"}`;
 
   return (
     <>
-      <h1 className="font-display text-4xl uppercase">Pedidos</h1>
+      <h1 className="font-display text-3xl uppercase sm:text-4xl">Pedidos</h1>
       <nav aria-label="Filtrar por estado" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2">
         <Link href="/admin/pedidos" className={pill(!filtro)}>Todos ({todos.length})</Link>
         {ESTADOS.map((e) => (

@@ -12,8 +12,8 @@ export default async function EditarProducto({ params }: PageProps<"/admin/produ
   if (!p) notFound();
   return (
     <>
-      <Link href="/admin/productos" className="text-sm font-bold uppercase underline underline-offset-4">← Productos</Link>
-      <h1 className="mt-3 font-display text-4xl uppercase">{p.nombre}</h1>
+      <Link href="/admin/productos" className="toque text-sm font-bold uppercase underline underline-offset-4">← Productos</Link>
+      <h1 className="mt-3 font-display text-3xl uppercase sm:text-4xl">{p.nombre}</h1>
       <ProductoForm
         key={JSON.stringify([p.id, p.precio, p.activo, p.fotos, p.variantes, p.nombre, p.descripcion, p.categoriaId])}
         categorias={categorias}

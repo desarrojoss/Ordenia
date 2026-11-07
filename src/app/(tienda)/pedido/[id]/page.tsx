@@ -83,7 +83,7 @@ async function Detalle({ params, searchParams }: { params: PageProps<"/pedido/[i
         </dl>
       </section>
 
-      <Link href="/" className="mt-8 inline-block text-sm font-bold uppercase underline underline-offset-4">← Seguir mirando la tienda</Link>
+      <Link href="/" className="toque mt-8 text-sm font-bold uppercase underline underline-offset-4">← Seguir mirando la tienda</Link>
     </>
   );
 }
