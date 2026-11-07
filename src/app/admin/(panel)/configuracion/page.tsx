@@ -11,7 +11,7 @@ export default async function Configuracion() {
     <>
       <h1 className="font-display text-4xl uppercase">Configuración</h1>
       <p className="mt-1 text-sm">Datos de la tienda que ven tus clientes.</p>
-      <AjustesForm key={JSON.stringify(ajustes)} inicial={ajustes} demo={esDemo(admin.email)} />
+      <AjustesForm inicial={ajustes} demo={esDemo(admin.email)} />
     </>
   );
 }
