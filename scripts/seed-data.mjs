@@ -50,7 +50,7 @@ export const productos = base.map(([slug, nombre, descripcion, categoriaId, prec
 export const settings = {
   nombre: "Barrio",
   logoUrl: "",
-  whatsapp: "573017029648",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_DEMO || "573017029648",
   envio: 12000,
   envioGratisDesde: 250000,
   bienvenida: "Ropa de calle hecha para el barrio. Elige, arma tu pedido y te escribimos por WhatsApp.",

@@ -48,4 +48,5 @@ export type Pedido = {
   pago: Pago;
   estado: Estado;
   creado: number;
+  stockDescontado?: boolean; // true una vez confirmado: así se sabe si al cancelar hay que devolverlo
 };

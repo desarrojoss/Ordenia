@@ -11,7 +11,7 @@ export function ResumenTotales({ subtotal, envio, total, gratisDesde }: { subtot
         <dt>Envío</dt>
         <dd>{envio === 0 ? "Gratis" : precio(envio)}</dd>
       </div>
-      {envio > 0 && (
+      {envio > 0 && gratisDesde > 0 && (
         <p className="text-xs">
           Te faltan {precio(gratisDesde - subtotal)} para envío gratis.
         </p>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getResumen } from "@/lib/admin-data";
 import { precio } from "@/lib/format";
 import { POCO_STOCK } from "@/lib/resumen";
@@ -9,7 +10,7 @@ export default async function Resumen() {
 
   const tarjetas = [
     { titulo: "Pedidos hoy", valor: String(r.pedidosHoy), fondo: "bg-white" },
-    { titulo: "Por confirmar", valor: String(r.porConfirmar), fondo: r.porConfirmar > 0 ? "bg-pink" : "bg-white" },
+    { titulo: "Por confirmar", valor: String(r.porConfirmar), fondo: r.porConfirmar > 0 ? "bg-pink" : "bg-white", href: "/admin/pedidos?estado=nuevo" },
     { titulo: "Ventas hoy", valor: precio(r.ventasHoy), fondo: "bg-white" },
     { titulo: "Ventas del mes", valor: precio(r.ventasMes), fondo: "bg-yellow" },
   ];
@@ -21,8 +22,10 @@ export default async function Resumen() {
 
       <dl className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {tarjetas.map((t) => (
-          <div key={t.titulo} className={`caja p-4 ${t.fondo}`}>
-            <dt className="text-xs font-bold uppercase">{t.titulo}</dt>
+          <div key={t.titulo} className={`caja relative p-4 ${t.fondo}`}>
+            <dt className="text-xs font-bold uppercase">
+              {t.href ? <Link href={t.href} className="after:absolute after:inset-0 hover:underline">{t.titulo} →</Link> : t.titulo}
+            </dt>
             <dd className="mt-2 font-display text-2xl sm:text-3xl">{t.valor}</dd>
           </div>
         ))}

@@ -9,15 +9,15 @@ import type { Categoria, Producto } from "@/lib/types";
 
 // Toda acción del admin se puede llamar directo desde fuera: cada una verifica la sesión por su cuenta.
 type Res<T = object> = ({ ok: true } & T) | { ok: false; error: string };
-const FOLDER = "ordenia/productos";
 const refrescar = () => updateTag("catalog");
 
 /** Firma para subir una imagen directo desde el navegador a Cloudinary (el secreto nunca sale del servidor). */
-export async function firmarSubida() {
+export async function firmarSubida(destino: "productos" | "tienda" = "productos") {
   await requireAdmin();
+  const folder = destino === "tienda" ? "ordenia/tienda" : "ordenia/productos";
   const timestamp = Math.round(Date.now() / 1000);
-  const signature = cloudinary.utils.api_sign_request({ folder: FOLDER, timestamp }, process.env.CLOUDINARY_API_SECRET!);
-  return { cloudName: process.env.CLOUDINARY_CLOUD_NAME!, apiKey: process.env.CLOUDINARY_API_KEY!, timestamp, folder: FOLDER, signature };
+  const signature = cloudinary.utils.api_sign_request({ folder, timestamp }, process.env.CLOUDINARY_API_SECRET!);
+  return { cloudName: process.env.CLOUDINARY_CLOUD_NAME!, apiKey: process.env.CLOUDINARY_API_KEY!, timestamp, folder, signature };
 }
 
 export async function guardarProducto(id: string | null, entrada: EntradaProducto): Promise<Res<{ id: string }>> {

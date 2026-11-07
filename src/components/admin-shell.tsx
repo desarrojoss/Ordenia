@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { cerrarSesion } from "@/app/admin/actions";
 
-// listo=false: la sección se construye en una fase posterior (4 = catálogo, 5 = pedidos y configuración)
+// listo=false deshabilita el enlace (para secciones aún sin construir)
 const NAV = [
   { href: "/admin", texto: "Resumen", listo: true },
   { href: "/admin/productos", texto: "Productos", listo: true },
   { href: "/admin/categorias", texto: "Categorías", listo: true },
-  { href: "/admin/pedidos", texto: "Pedidos", listo: false },
-  { href: "/admin/configuracion", texto: "Configuración", listo: false },
+  { href: "/admin/pedidos", texto: "Pedidos", listo: true },
+  { href: "/admin/configuracion", texto: "Configuración", listo: true },
 ];
 
 export function AdminShell({ email, demo, children }: { email: string; demo: boolean; children: React.ReactNode }) {

@@ -8,6 +8,7 @@ test("envío fijo bajo el umbral, gratis desde el umbral, cero si está vacío",
   assert.deepEqual(calcularTotales([{ precio: 100_000, cantidad: 2 }], 12_000, 250_000), { subtotal: 200_000, envio: 12_000, total: 212_000 });
   assert.equal(calcularTotales([{ precio: 125_000, cantidad: 2 }], 12_000, 250_000).envio, 0);
   assert.equal(calcularTotales([], 12_000, 250_000).total, 0);
+  assert.equal(calcularTotales([{ precio: 999_999, cantidad: 1 }], 12_000, 0).envio, 12_000); // 0 = nunca gratis
 });
 
 const pedido: Pedido = {
