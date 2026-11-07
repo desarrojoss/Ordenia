@@ -8,8 +8,8 @@ import { coloresDe, filtrarProductos, hayFiltros, leerFiltros, tallasDe } from "
 export default function Inicio({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto max-w-6xl px-4 pt-8">
-      <h1 className="font-display text-4xl uppercase leading-[0.95] sm:text-6xl">
-        Ropa de calle <span className="bg-pink px-2">sin filas</span>
+      <h1 className="font-display text-4xl uppercase leading-[1.1] sm:text-6xl">
+        Ropa de calle <span className="inline-block bg-pink px-2 leading-none">sin filas</span>
       </h1>
       <p className="mt-3 max-w-xl text-lg">Elige tus prendas, arma el pedido y nos llega por WhatsApp listo para confirmar.</p>
       <Suspense fallback={<Esqueleto />}>

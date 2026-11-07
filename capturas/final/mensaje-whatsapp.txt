@@ -1,0 +1,17 @@
+*Pedido #0001 · Barrio*
+Hola, quiero confirmar este pedido:
+
+• 1 × Hoodie Graffiti Oversize (Azul, talla S) — $ 139.900
+• 1 × Gorra Snapback Dope (Azul, talla Única) — $ 59.900
+
+Subtotal: $ 199.800
+Envío: $ 12.000
+*Total: $ 211.800*
+
+*Mis datos*
+Nombre: Camila Rodríguez
+Teléfono: 300 123 4567
+Ciudad: Barranquilla
+Dirección: Calle 84 # 51B-20, apto 302
+Nota: Portería azul, timbre 302
+Pago: Contra entrega
